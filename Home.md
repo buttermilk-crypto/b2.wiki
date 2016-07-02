@@ -23,7 +23,7 @@ There is also an expectation for keys like this to be valid:
 
 Which is a key := for a value called "value1". 
 
-A more subtle problem endemic to the properties format is the issue of strict ASCII encoding which requires unicode escapes. That might have been OK in 1995. Today we really no longer have any excuse for ASCII limitations. It's an internationalized world. 
+A more subtle problem endemic to the properties format is the issue of encoding which requires unicode escapes for all but the ASCII char range. That might have been OK in 1995. Today we really no longer have any excuse for ASCII limitations within programming languages. It's an internationalized world. 
 
 The final issue, which is the most important, was lack of ordering on the keys during serialization.
 
@@ -31,5 +31,5 @@ It turns out that in the broader picture of configuration systems, consistent or
 
 The lack of comment serialization is just a reflection of the above problem. Comments or metadata are a higher order structure which can be easily represented in a line-based configuration, but not as a raw key-value hashmap. More structure - specifically ordering - is required to represent them.
 
-A corollary is the desire to provide round-tripping in serialization. Java(tm) properties cannot do that.     
+A corollary is the desire to provide round-tripping in serialization. Java(tm) properties cannot do that due to order not being retained and lack of data structures sufficient to capture comments.    
 
