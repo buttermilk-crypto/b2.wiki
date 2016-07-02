@@ -8,22 +8,22 @@ Looking into the matter I noticed some potential deficiencies in Java(tm) proper
 
 Initial work on an improvement was done mostly in 2011-2012. At the time I was learning about parsing and wanted to do something practical (but beginner-level) in that vein. 
 
-Java(tm) properties actually are not a good vehicle for studying parsing because, as I found out, the format contains inherent ambiguities. For many users, the following constructs are all expected to work:
+Java(tm) properties actually are not a good vehicle for studying parsing because, as I found out, the format contains inherent ambiguities. For many users, the following constructs are all expected to be equivalent:
 
     # whitespace after the key and before the value
     key0 = value0   
     # whitespace before and after the key and value
-     key1   =   value1
+      key0   =   value0
     # no whitespace, key and value are concisely expressed
-    key2=value
+    key0=value0
 
 There is also an expectation for keys like this to be valid:
 
     \:\==value1
 
-Which is a key := for a value called "value1". 
+Which is a key ":=" for a value called "value1". 
 
-A more subtle problem endemic to the properties format is the issue of encoding which requires unicode escapes for all but the ASCII char range. That might have been OK in 1995. Today we really no longer have any excuse for ASCII limitations within programming languages. It's an internationalized world. 
+A more subtle problem endemic to the properties format is the issue of encoding. It requires unicode escapes for all but the ASCII char range. That might have been OK in 1995. Today we really no longer have any excuse for ASCII limitations within programming languages. It's an internationalized world. 
 
 The final issue, which is the most important, was lack of ordering on the keys during serialization.
 
