@@ -15,5 +15,42 @@ In the earlier work (1.3.6 and below) I tried to make .properties files function
     password=パスワード
     login=ログイン
 
+It is possible to detect dynamically what's in a file, but that was too much work. It is better to manage this yourself directly. The code to load the above is simple and you can have complete control over the above in terms of encodings:
 
+    File propsFile = new File("app_ja.properties");
+    InputAdapter in = new InputAdapter();
+    in.readFile(propsFile, StandardCharsets.ISO_8859_1); // use ASCII for the legacy encoding
+    System.out.println(in.props.toString());
 
+This will output:
+    {email=E\u30e1\u30fc\u30eb, userid=\u30e6\u30fc\u30b6\u30fcID, password=\u30d1\u30b9\u30ef\u30fc\u30c9, login=\u30ed\u30b0\u30a4\u30f3}
+
+Now you can explicitly convert this to native encoding for use:
+    // clone to native (UTF-8)
+    Properties nativeEncoded = in.props.asciiToNative();
+    System.err.println(nativeEncoded.toString());
+
+Output:
+
+    {email=Eメール, userid=ユーザーID, password=パスワード, login=ログイン}
+
+The reverse process works just as well with a UTF-8 encoded file (do not use a BOM):
+
+    File propsFile = new File("app_ja.utf8");
+    InputAdapter in = new InputAdapter();
+    in.readFile(propsFile, StandardCharsets.UTF-8); // use native java (international) encoding
+    System.out.println(in.props.toString());
+
+Output is:
+
+    {email=Eメール, userid=ユーザーID, password=パスワード, login=ログイン}
+
+You can also make legacy tooling such as ResourceBundles work by converting native encoding into ASCII:
+
+     // clone to ASCII (unicode escapes)
+    Properties nativeEncoded = in.props.asciiToNative();
+    System.err.println(nativeEncoded.toString());
+
+Output is:
+
+    {email=E\u30e1\u30fc\u30eb, userid=\u30e6\u30fc\u30b6\u30fcID, password=\u30d1\u30b9\u30ef\u30fc\u30c9, login=\u30ed\u30b0\u30a4\u30f3}
