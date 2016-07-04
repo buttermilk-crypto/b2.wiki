@@ -27,7 +27,7 @@ The properties reference idea is that we can make a list of config locations and
         .load()
         .getProps();
 
- Note that currently this API expects all the files to end in the .properties file extension.
+ Note that currently this API expects all the files to end in the .properties file extension. It also requires classpaths to be in absolute for (start with slash). 
 
 
 
