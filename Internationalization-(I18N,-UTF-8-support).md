@@ -34,7 +34,7 @@ Output:
 
     {email=Eメール, userid=ユーザーID, password=パスワード, login=ログイン}
 
-The reverse process works just as well with a UTF-8 encoded file (do not use a BOM):
+The reverse process works just as well with a UTF-8 encoded file (do not use a [BOM](https://en.wikipedia.org/wiki/Byte_order_mark)):
 
     File propsFile = new File("app_ja.utf8");
     InputAdapter in = new InputAdapter();
