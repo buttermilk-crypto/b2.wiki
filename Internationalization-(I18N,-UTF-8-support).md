@@ -23,9 +23,11 @@ It is possible to detect dynamically what's in a file, but that was too much wor
     System.out.println(in.props.toString());
 
 This will output:
-    {email=E\u30e1\u30fc\u30eb, userid=\u30e6\u30fc\u30b6\u30fcID, password=\u30d1\u30b9\u30ef\u30fc\u30c9, login=\u30ed\u30b0\u30a4\u30f3}
+
+     {email=E\u30e1\u30fc\u30eb, userid=\u30e6\u30fc\u30b6\u30fcID, password=\u30d1\u30b9\u30ef\u30fc\u30c9, login=\u30ed\u30b0\u30a4\u30f3}
 
 Now you can explicitly convert this to native encoding for use:
+
     // clone to native (UTF-8)
     Properties nativeEncoded = in.props.asciiToNative();
     System.err.println(nativeEncoded.toString());
