@@ -57,5 +57,27 @@ Output is:
 
     {email=E\u30e1\u30fc\u30eb, userid=\u30e6\u30fc\u30b6\u30fcID, password=\u30d1\u30b9\u30ef\u30fc\u30c9, login=\u30ed\u30b0\u30a4\u30f3}
 
-Regarding file extensions, there is nothing to stop you from using .properties as UTF-8 encoded files. It is just a naming convention and the right thing to do depends on who or what is consuming the files. 
+or, you can use the OutputFormat API to output native java encoding into ASCII:
+
+    StringWriter writer = new StringWriter();
+    try {
+        new OutputAdapter(in.props).writeTo(writer, new AsciiOutputFormat());
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    System.out.println(writer.toString());
+
+Output is:
+
+    #;; charset=ISO-8859-1
+    #;; generated=2016-07-04T15:40:12.917+1000
+
+    email=E\u30e1\u30fc\u30eb
+    userid=\u30e6\u30fc\u30b6\u30fcID
+    password=\u30d1\u30b9\u30ef\u30fc\u30c9
+    login=\u30ed\u30b0\u30a4\u30f3
+    
+    #;; eof
+
+Regarding what file extension to use, there is nothing to stop you from using .properties with UTF-8 encoded files. It is just a naming convention and the right thing to do depends on who or what else might be consuming the files. 
 
