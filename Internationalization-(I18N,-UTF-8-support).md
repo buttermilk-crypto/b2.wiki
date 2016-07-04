@@ -91,7 +91,7 @@ ResourceFinder is the Bracket approach to what the ResourceBundle mechanism does
     String email = props.get("email"); // still in unicode escape format
     Assert.assertEquals("E\\u30e1\\u30fc\\u30eb", email);
 		
-    //to make them usable, encode Properties to UTF-8 with asciiToNative() as above
+    //to make them usable, encode Properties to UTF-8 with asciiToNative()
     Properties nativeImpl = props.asciiToNative(); // makes a clone in native format
     email = nativeImpl.get("email");
     Assert.assertEquals("Eメール", email);
@@ -103,4 +103,4 @@ Using legacy files requires an encoding conversion as an explicit step. However,
     String email = props.get("email"); // UTF-8 encoded
     Assert.assertEquals("Eメール", email);
 
-
+This allows you to avoid the tedious unicode escape conversion step which would normally be required.
