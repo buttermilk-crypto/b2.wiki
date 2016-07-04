@@ -1,6 +1,6 @@
 # The Adapter Pattern
 
-In Bracket Properties prior to version 2.0, I had methods like intValue(key) in the Properties interface. Version 2.0 and above has what I call a sugar:
+In Bracket Properties prior to version 2.0, I had methods like intValue(key) in the Properties interface. Version 2.0 and above Properties interface has defined what I call a sugar:
 
 	// sugar interface
 	public Sugar sugar();
@@ -22,9 +22,11 @@ Which is shorthand for syntactical sugar. A Sugar is a class implementing the Ad
         public int intValue(String key){
             return Integer.intValue(props.get(key));
         }
+
+        // ...
     }
 
-This allows a construction like:
+Which allows a construction like:
 
     Types ts = props.sugar().types();
     int ival = ts.intValue(key);
@@ -39,7 +41,9 @@ Some sugars work to change the value of a property in the form of a side effect,
     ss.obfuscate("key"); 
     String obfuscated = props.get("key"); // returns something like lHvK4ifXj7CFYh+8gIsOODjT5hWmpMtYe+By9+yTsb4= 
 
-Other sugars add additional capabilities to do something interesting with the properties, such as Dot:
+After this call, props.get("key") will keep returning the obfuscated value and it will also be output on serialization. There is a complementary "deobfuscate" method to decrypt it back as well.
+
+Other sugars add additional capabilities to do something interesting which would be overkill in the Properties interface, such as Dot:
 
     Properties props = ...;
     props.put("item.0", "value0");
