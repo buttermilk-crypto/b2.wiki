@@ -31,7 +31,7 @@ Which allows a construction like:
     Types ts = props.sugar().types();
     int ival = ts.intValue(key);
 
-Sugars are not implementing the Decorators pattern, they can't be added one on top of another, i.e., sugars do not actually implement the Properties interface. 
+Sugars are not implementing the Decorators pattern, they can't be added one on top of another, i.e., sugars do not implement the Properties interface. They implement a different but related task-oriented interface.
 
 Some sugars work to change the value of a property in the form of a side effect, such as the Sec.obfuscate(key) method:
 
@@ -56,7 +56,21 @@ Other sugars add additional capabilities to do something interesting which would
 
 There is a simple templating sugar for accessing Environment variables and system properties:
 
-    
+    Properties props = ...;
+    props.put("home", "My home directory is: ${user.dir}";
+    Env es = props.sugar().env();
+    String home = es.resolve("home"); // My home directory is: /home/users/dave
+
+There is also an alias sugar for having multiple keys to the refer to the same value:
+
+    Properties props = ...;
+    props.put("key0", "My Value");
+    Alias as = props.sugar().alias();
+    as.putKeyRef("key1", "key0");
+    String val = as.getKeyRef("key1"); // val = "My Value"
+
+Sugars provide an interesting way to extend the capabilities of the core classes. 
+
 
 
 
