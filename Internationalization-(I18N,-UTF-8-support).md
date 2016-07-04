@@ -103,4 +103,9 @@ Using legacy files requires an encoding conversion as an explicit step. However,
     String email = props.get("email"); // UTF-8 encoded
     Assert.assertEquals("Eメール", email);
 
+    rf = new ResourceFinder("ibmresbundle/app", Locale.KOREAN, ".utf8");
+    props = rf.locate();
+    email = props.get("email"); // UTF-8 encoded
+    Assert.assertEquals("이메일", email);
+
 This allows you to avoid the tedious unicode escape conversion step which would normally be required.
