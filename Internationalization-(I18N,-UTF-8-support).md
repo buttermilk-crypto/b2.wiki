@@ -81,3 +81,26 @@ Output is:
 
 Regarding what file extension to use, there is nothing to stop you from using .properties with UTF-8 encoded files. It is just a naming convention and the right thing to do depends on who or what else might be consuming the files. 
 
+## The ResourceFinder Class
+
+ResourceFinder is the Bracket approach to what the ResourceBundle mechanism does. Here's an example:
+
+    // legacy ResourceBundle encoding approach using classpath-embedded resource files
+    ResourceFinder rf = new ResourceFinder("ibmresbundle/app", Locale.JAPANESE, ".properties");
+    Properties props = rf.locate();
+    String email = props.get("email"); // still in unicode escape format
+    Assert.assertEquals("E\\u30e1\\u30fc\\u30eb", email);
+		
+    //to make them usable, encode Properties to UTF-8 with asciiToNative() as above
+    Properties nativeImpl = props.asciiToNative(); // makes a clone in native format
+    email = nativeImpl.get("email");
+    Assert.assertEquals("Eメール", email);
+
+Using legacy files requires an encoding conversion as an explicit step. However, using UTF-8 encoded files does not:
+
+    ResourceFinder rf = new ResourceFinder("ibmresbundle/app", Locale.JAPANESE, ".utf8");
+    Properties props = rf.locate();
+    String email = props.get("email"); // UTF-8 encoded
+    Assert.assertEquals("Eメール", email);
+
+
