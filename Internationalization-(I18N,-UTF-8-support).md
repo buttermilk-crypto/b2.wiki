@@ -1,7 +1,7 @@
 # A Worked Example
 Based on YouTube clicks, direct UTF-8 support in properties files is the most searched for feature related to Bracket Properties. So here are some worked examples of the kinds of things you can do with version 2.0.
 
-In the earlier work (1.3.6 and below) I tried to make .properties files function as UTF-8 encoded files. After reflection (well, 5 years) I tend to think it is best to leave .properties to mean the ASCII-encoded and unicode escaped format it always was. We can better support internationalization by using explicitly UTF-8 encoded files:
+In the earlier work (1.3.6 and below) I tried to make .properties files function as UTF-8 encoded files. After reflection (well, 5 years) I tend to think it is best to leave .properties to mean the ASCII-encoded and unicode escaped format it always was. We can better support internationalization by using explicitly UTF-8 encoded files where those are desired:
 
     file: app_ja.properties
     email=E\u30e1\u30fc\u30eb
