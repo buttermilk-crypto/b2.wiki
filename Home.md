@@ -33,4 +33,3 @@ The lack of comment serialization is just a reflection of the above problem. Com
 
 A corollary is the desire to provide round-tripping in serialization. Java(tm) properties cannot do that due to order not being retained and lack of data structures sufficient to capture comments.    
 
-[![ghit.me](https://ghit.me/badge.svg?repo=buttermilk-crypto/b2)](https://ghit.me/repo/buttermilk-crypto/b2)
