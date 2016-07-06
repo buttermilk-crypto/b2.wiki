@@ -2,7 +2,7 @@
 
 Bracket Properties is a project started by Dave Smith in 2011. 
 
-I was challenged at the time by configuration issues at work with Liferay Portal. Liferay had a properties driven configuration solution but it seemed to be hampered by limitations in the properties file format itself. The challenge was to merge configurations which are external-overrides along with classpath-based defaults. The Liferay solution worked but was not elegant.
+I was challenged at the time by configuration issues at work with Liferay Portal. Liferay had a properties driven configuration solution built in, but it seemed to be hampered by limitations in the properties file format itself. The challenge was to merge configurations which are external-overrides along with classpath-based defaults. The Liferay solution worked but was not very elegant.
 
 Looking into the matter I noticed some potential deficiencies in Java(tm) properties. The java.util.Properties class looks like it was put together in an afternoon, not thought through or designed: it is a Map, rather than having a map, and it lacked sufficient object-oriented structure for the role it was proposed to fill. For example, the entire serialization was compressed into two methods, load() and store(). The actual documentation on the format is also compressed into comments in the javadoc on these two methods.
 
